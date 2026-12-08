@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atos Home · Demo β</title>
+  <meta name="description" content="Demo interactiva del prototipo β de Atos Home: panel del hogar, app de la familia y simulador de eventos.">
+  <meta name="theme-color" content="#1F3864">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Atos Home">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#demo">
+      <img src="icons/icon.svg" alt="" width="34" height="34">
+      <span><b>ATOS HOME</b><small>Demo del prototipo β</small></span>
+    </a>
+    <div class="seg" role="group" aria-label="Paquete">
+      <button data-act="pkg" data-pkg="cuidado">Atos Cuidado</button>
+      <button data-act="pkg" data-pkg="tech">Atos Tech</button>
+    </div>
+    <nav class="seg" aria-label="Vista">
+      <a href="#demo" data-view="demo">Demo</a>
+      <a href="#panel" data-view="panel">Panel del hogar</a>
+      <a href="#familia" data-view="familia">App familia</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" data-act="notif" title="Activar notificaciones del sistema">🔔</button>
+      <button class="tool" data-act="sound" title="Sonido de los avisos">🔊</button>
+      <button class="tool" data-act="fullscreen" title="Pantalla completa">⛶</button>
+      <button class="tool install" data-act="install" hidden>Instalar app</button>
+      <button class="tool" data-act="reset" title="Reiniciar la demo">↺<span class="lbl"> Reiniciar</span></button>
+    </div>
+  </header>
+
+  <main id="main" data-view="demo">
+    <section class="area-tablet">
+      <div class="device tablet"><div class="screen panel" id="panel"></div></div>
+      <p class="caption">Panel táctil en la casa · <span data-home></span></p>
+      <div class="card" id="sim"></div>
+    </section>
+    <section class="area-phone">
+      <div class="device phone"><div class="screen app" id="app"></div></div>
+      <p class="caption">App de la familia · teléfono de <span data-viewer></span></p>
+    </section>
+    <section class="area-side">
+      <div class="card" id="flow"></div>
+      <div class="card" id="metrics"></div>
+      <div class="card" id="payload"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Esta demo necesita JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

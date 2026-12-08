@@ -1,0 +1,23 @@
+{
+  "name": "Atos Home · Demo β",
+  "short_name": "Atos Home",
+  "description": "Demo del prototipo β de Atos Home: panel del hogar, app de la familia y simulador de eventos.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "es-CL",
+  "background_color": "#F3F7FB",
+  "theme_color": "#1F3864",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "App de la familia", "url": "./#familia", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Panel del hogar", "url": "./#panel", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
