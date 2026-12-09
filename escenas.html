@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atos Home · Escenas guiadas</title>
+  <meta name="description" content="Escenas guiadas del prototipo β de Atos Home: una persona en su casa, el panel del hogar y la app de la familia, sincronizados con el mismo motor de la demo.">
+  <meta name="theme-color" content="#1F3864">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/escenas.css">
+  <!-- Debe cargarse antes que los módulos: estado propio de las escenas y reloj de escena. -->
+  <script src="js/escenas-reloj.js"></script>
+</head>
+<body class="esc">
+  <header class="topbar">
+    <a class="brand" href="index.html#demo">
+      <img src="icons/icon.svg" alt="" width="34" height="34">
+      <span><b>ATOS HOME</b><small>Escenas guiadas del prototipo β</small></span>
+    </a>
+    <nav class="seg" aria-label="Vista">
+      <a href="index.html#demo">Demo</a>
+      <a href="index.html#panel">Panel del hogar</a>
+      <a href="index.html#familia">App familia</a>
+      <a href="escenas.html" class="on" aria-current="page">Escenas</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" data-act="guion" title="Ver e imprimir el guion completo">📄<span class="lbl"> Guion</span></button>
+      <button class="tool" data-act="sound" title="Sonido de los avisos">🔊</button>
+      <button class="tool" data-act="fullscreen" title="Pantalla completa">⛶</button>
+    </div>
+  </header>
+
+  <main class="esc-main" id="main">
+    <nav class="scenes" id="scenes" aria-label="Escenas"></nav>
+    <section class="area-house">
+      <div class="house" id="house"></div>
+      <p class="caption">Plano de la casa · simulación con personajes ficticios</p>
+    </section>
+    <section class="area-tablet">
+      <div class="device tablet" id="dev-panel"><div class="screen panel" id="panel"></div></div>
+      <p class="caption">Panel táctil en el living · <span data-home></span></p>
+    </section>
+    <section class="area-phone">
+      <div class="device phone" id="dev-app"><div class="screen app" id="app"></div></div>
+      <p class="caption">App de la familia · teléfono de <span data-viewer></span></p>
+    </section>
+    <section class="narr card" id="narr" aria-live="polite"></section>
+  </main>
+
+  <div id="finger" class="finger" hidden></div>
+  <div id="guion" class="guion" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Las escenas necesitan JavaScript.</noscript>
+  <script type="module" src="js/escenas.js"></script>
+</body>
+</html>

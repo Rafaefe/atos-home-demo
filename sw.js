@@ -2,7 +2,7 @@
 // Estrategia "red primero": si el servidor local responde, usa la versión más nueva;
 // si no hay red, responde desde la caché.
 
-const CACHE = 'atos-home-demo-v1';
+const CACHE = 'atos-home-demo-v2';
 const ASSETS = [
   './',
   'index.html',
@@ -15,6 +15,12 @@ const ASSETS = [
   'js/panel.js',
   'js/familyApp.js',
   'js/simulator.js',
+  'escenas.html',
+  'css/escenas.css',
+  'js/escenas.js',
+  'js/escenas-casa.js',
+  'js/escenas-guion.js',
+  'js/escenas-reloj.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',

@@ -53,6 +53,26 @@ Antes de empezar: **↺ Reiniciar**, paquete **Atos Cuidado**, vista **Demo**, s
 
 Opcional: *Rosa pide ayuda* (llamada desde el panel; Ana acepta o rechaza) o el paquete **Atos Tech** (salir de casa → movimiento → «Ver cámara del living» → era el gato → «Falsa alarma», que suma al indicador H1).
 
+## Escenas guiadas (`escenas.html`)
+
+Una segunda página, aparte de la demo libre, que muestra **una persona viviendo en su casa** con situaciones guionadas. Se abre desde **Escenas** en la barra superior o en `…/atos-home-demo/escenas.html`.
+
+- Escenas agrupadas por paquete y cliente: **Atos Cuidado** (familias de un adulto mayor que vive solo, Casa de Rosa) y **Atos Tech** (jóvenes de 25–40 años que viven solos, Depto de Matías).
+- Plano animado de la casa (vista desde arriba) con los personajes, los sensores, el hub y el servicio de avisos.
+- Al lado, el **mismo panel táctil y la misma app de la familia** de la demo: cada escena usa el motor real (reglas, latencia, cola sin internet, llamadas) y toca los botones reales.
+- Narración paso a paso, diálogos y el mensaje mínimo que sale de la casa. Indicadores del piloto (H1/H2) en vivo.
+- Modo **Automático** o **Paso a paso** (teclas: → siguiente paso, espacio pausa, R reinicia la escena, 1–6 cambia de escena) y velocidad 0,75×–1,5×. Botón **Guion** para ver e imprimir el guion completo.
+- No toca la demo libre: guarda su estado aparte (`atos-home-escenas-v1`) y su reloj simulado solo vive en esa página.
+
+| # | Escena | Paquete (cliente) | Qué muestra |
+|---|--------|---------|-------------|
+| 1 | Un día normal | Cuidado (familias de un adulto mayor) | La actividad se queda en el hub; recordatorio de medicamento; 0 avisos. |
+| 2 | La olla olvidada | Cuidado | Gas: alerta en el panel y aviso a toda la familia en segundos; Rosa cierra con «Estoy bien». |
+| 3 | Una tarde muy quieta | Cuidado | Inactividad: aviso «Revisar» (no alarma); Ana llama y marca «Atendido». |
+| 4 | Noche fría | Cuidado | Regla de temperatura; solo Ana recibe el aviso porque Pedro lo desactivó. |
+| 5 | Temporal y corte de luz | Cuidado | Sin luz ni internet: el hub sigue con batería y el aviso espera en cola. |
+| 6 | Michi en modo ausente | Tech (jóvenes de 25–40 que viven solos) | Enchufe apagado a distancia, cámara de zona común y falsa alarma (H1). |
+
 ## Archivos
 
 ```
@@ -66,6 +86,12 @@ js/familyApp.js       app de la familia
 js/simulator.js       simulador, recorrido, indicadores y mensaje que sale del hogar
 js/app.js             arranque, vistas, notificaciones, instalación
 sw.js                 service worker (funciona sin conexión)
+escenas.html          escenas guiadas (página aparte)
+css/escenas.css       estilos de las escenas
+js/escenas.js         reproductor: pasos, narración, controles, indicadores
+js/escenas-casa.js    plano animado de la casa y personajes
+js/escenas-guion.js   guion de las 6 escenas
+js/escenas-reloj.js   reloj simulado y almacenamiento aparte para las escenas
 manifest.webmanifest  datos para instalarla como app
 ```
 
